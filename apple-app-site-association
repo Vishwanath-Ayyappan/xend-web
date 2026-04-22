@@ -1,0 +1,18 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["3DW7MJ25KZ.com.vishwanath.ShareSplit"],
+        "components": [
+          {
+            "/": "/g/*",
+            "comment": "Group-invite universal link. On iOS devices with the app installed, this opens the invite-accept sheet. Without the app, Safari renders /g/index.html which shows the Smart App Banner + App Store CTA."
+          }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": ["3DW7MJ25KZ.com.vishwanath.ShareSplit"]
+  }
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!--
+    Smart App Banner — iOS shows "Open in app" at the top when the app
+    is installed, else a "Get" button linking to the App Store. Replace
+    app-id=6763117284 once the App Store Connect record has its
+    numeric id.
+  -->
+  <meta name="apple-itunes-app"
+        content="app-id=6763117284" />
+  <title>Xend — Group invite</title>
+  <style>
+    :root { color-scheme: light dark; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro", system-ui, sans-serif;
+      background: linear-gradient(180deg, #eaf2ff 0%, #fafafa 100%);
+    }
+    @media (prefers-color-scheme: dark) {
+      html, body {
+        background: linear-gradient(180deg, #101624 0%, #050608 100%);
+        color: #f5f5f7;
+      }
+    }
+    .wrap {
+      max-width: 420px; margin: 0 auto; padding: 40px 24px;
+      display: flex; flex-direction: column; gap: 24px; align-items: center;
+      text-align: center;
+    }
+    .badge {
+      width: 88px; height: 88px; border-radius: 22px;
+      background: linear-gradient(135deg, #3e8bff, #8b5cff);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 44px; font-weight: 700;
+    }
+    h1 { font-size: 28px; margin: 0; }
+    p  { opacity: .72; line-height: 1.4; }
+    .cta {
+      display: block; width: 100%; max-width: 280px;
+      padding: 14px 20px; border-radius: 14px;
+      background: #000; color: #fff; text-decoration: none;
+      font-weight: 600;
+    }
+    @media (prefers-color-scheme: dark) {
+      .cta { background: #fff; color: #000; }
+    }
+    .small { font-size: 13px; opacity: .55; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">S</div>
+    <h1>You're invited to a group</h1>
+    <p>
+      Xend is a privacy-first expense-splitting app. Your
+      balances sync through your own iCloud account — no servers, no
+      account creation.
+    </p>
+    <a class="cta" href="https://apps.apple.com/app/id6763117284">
+      Get Xend on the App Store
+    </a>
+    <p class="small">
+      Already installed? Tap the link that brought you here again —
+      the app will open and show the invite details.
+    </p>
+  </div>
+</body>
+</html>
