@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Support — xend</title>
+  <meta name="description" content="Help and contact for the xend iOS app." />
+  <link rel="icon" href="assets/icon-light.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/icon-light.png" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="./">
+        <picture>
+          <source srcset="assets/icon-dark.png" media="(prefers-color-scheme: dark)" />
+          <img src="assets/icon-light.png" alt="xend icon" />
+        </picture>
+        <span>xend</span>
+      </a>
+      <div class="nav-links">
+        <a href="./">Home</a>
+        <a href="features.html">Features</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="data.html">Data</a>
+        <a href="support.html" class="active">Support</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" style="padding-top: 80px; padding-bottom: 48px;">
+    <div class="container">
+      <h1 class="display reveal">Support</h1>
+      <p class="lead reveal">Quick answers to common questions, plus how to get in touch.</p>
+    </div>
+  </header>
+
+  <section class="section-narrow">
+    <div class="prose">
+
+      <h2 class="reveal">Get in touch</h2>
+      <p class="reveal">
+        For bugs, feature requests, or anything else, reach out via GitHub Issues:
+        <a href="https://github.com/Vishwanath-Ayyappan/xend/issues">github.com/Vishwanath-Ayyappan/xend/issues</a>.
+      </p>
+      <p class="reveal">
+        For privacy-specific questions, the same address works — file a public issue or reach out directly via the GitHub profile.
+      </p>
+
+      <h2 class="reveal">Frequently asked</h2>
+
+      <h3 class="reveal">Is my data on Apple's servers or yours?</h3>
+      <p class="reveal">
+        Apple's. Your data lives on your iPhone via SwiftData, and (if iCloud sync is on) mirrors through your own iCloud private container — the same CloudKit infrastructure that backs Photos, Notes, and Reminders. There are no xend-operated servers.
+      </p>
+
+      <h3 class="reveal">Why does xend ask for Contacts permission?</h3>
+      <p class="reveal">
+        Two reasons: (1) to autofill your own name and phone in onboarding so you don't have to type them, and (2) to recognize when a member someone else added to a shared group is also in your iOS Contacts — which controls whether their phone number is visible to you in the group view. Contacts are read on-demand and never uploaded.
+      </p>
+
+      <h3 class="reveal">Can I use xend without iCloud?</h3>
+      <p class="reveal">
+        Yes. The app works fully offline against the local SwiftData store. Just toggle iCloud sync off in Settings. You won't be able to share groups with other people in that mode, but personal expense tracking and group expenses among local-only members work without sync.
+      </p>
+
+      <h3 class="reveal">How do I delete everything?</h3>
+      <p class="reveal">
+        Settings → Reset all data inside the app. That clears the local store and asks CloudKit to delete the synced copy across your other devices. Uninstalling the app also removes the local store; the iCloud copy can then be deleted from iOS Settings → Apple ID → iCloud → Manage Account Storage → xend.
+      </p>
+
+      <h3 class="reveal">Does xend collect analytics?</h3>
+      <p class="reveal">
+        No. There are no analytics or tracking SDKs. Crash reports go through Apple's TestFlight / App Store Connect channel only when you opt in via iOS Settings → Privacy & Security → Analytics & Improvements → Share with App Developers.
+      </p>
+
+      <h3 class="reveal">Why does receipt scanning sometimes get the total wrong?</h3>
+      <p class="reveal">
+        Receipt parsing is done on-device with Apple Intelligence. It works on most receipts but isn't perfect — heavy creasing, low-light photos, or unusual layouts can throw it off. xend retries automatically if the first parse looks inconsistent, and surfaces a red banner if items + tax + tip don't match the printed total so you can edit before saving.
+      </p>
+
+      <h3 class="reveal">Does xend work on iPad / Mac?</h3>
+      <p class="reveal">
+        Currently iPhone-only. iPad / Mac Catalyst support is on the roadmap.
+      </p>
+
+      <h3 class="reveal">What does Siri integration do?</h3>
+      <p class="reveal">
+        Every action in the app is exposed as an App Intent. You can say things like "log 42 dollars dinner with Alex" or "what's my balance with Bob" and Siri will trigger the corresponding action. Each intent is also a Shortcut you can chain or pin to your Home Screen.
+      </p>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 xend. Made with Apple's frameworks.</span>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="features.html">Features</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="data.html">Data Handling</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

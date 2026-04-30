@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data Handling — xend</title>
+  <meta name="description" content="Where your xend data lives, how it moves, and how it's protected." />
+  <link rel="icon" href="assets/icon-light.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/icon-light.png" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="./">
+        <picture>
+          <source srcset="assets/icon-dark.png" media="(prefers-color-scheme: dark)" />
+          <img src="assets/icon-light.png" alt="xend icon" />
+        </picture>
+        <span>xend</span>
+      </a>
+      <div class="nav-links">
+        <a href="./">Home</a>
+        <a href="features.html">Features</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="data.html" class="active">Data</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" style="padding-top: 80px; padding-bottom: 48px;">
+    <div class="container">
+      <h1 class="display reveal">Data Handling</h1>
+      <p class="lead reveal">A technical breakdown of every place your data lives, who can read it, and how it moves.</p>
+    </div>
+  </header>
+
+  <section class="section-narrow">
+    <div class="prose">
+
+      <h2 class="reveal">Storage layers</h2>
+      <p class="reveal">xend uses two storage layers, both owned by you:</p>
+      <ul class="reveal">
+        <li><strong>SwiftData</strong> — Apple's local database, backed by SQLite, encrypted at rest by iOS Data Protection. This is the primary store; it works offline, persists across reboots, and is wiped only when you uninstall xend or run Reset All Data.</li>
+        <li><strong>CloudKit private database</strong> — Apple's iCloud-backed sync, scoped to your Apple ID. xend's CloudKit container is <code>iCloud.com.vishwanath.xend</code>. Sync runs through two CKSyncEngine instances: one for your private zone (your own data + groups you created) and one for the shared zone (groups you've been invited to).</li>
+      </ul>
+
+      <div class="callout reveal">
+        Both layers are encrypted in transit (TLS 1.2+) and at rest. With Advanced Data Protection enabled on your Apple ID, your CloudKit data is also end-to-end encrypted — even Apple cannot read it.
+      </div>
+
+      <h2 class="reveal">What gets synced</h2>
+      <p class="reveal">When iCloud sync is on (default, toggle off in Settings), xend mirrors:</p>
+      <ul class="reveal">
+        <li>Groups, members, expenses, settlements, splits, comments, flags, activity logs.</li>
+        <li>Receipt images you scanned or uploaded (as CloudKit assets).</li>
+        <li>Your profile (name, phone in E.164, country, default currency, app preferences).</li>
+        <li>SHA-256 hashes of your phone and email used by the share-acceptance handshake to claim a "ghost" member row when you're invited to a group.</li>
+      </ul>
+      <p class="reveal">What is NOT synced:</p>
+      <ul class="reveal">
+        <li>Your iOS Contacts. xend reads them on-demand to show contact suggestions; nothing about your address book is ever uploaded or hashed-and-uploaded.</li>
+        <li>Anything from other apps on your phone.</li>
+        <li>Your location, browsing history, photos beyond receipts you explicitly chose, microphone or camera input outside the receipt scanner you explicitly invoked.</li>
+      </ul>
+
+      <h2 class="reveal">Sharing groups with others</h2>
+      <p class="reveal">When you share a group:</p>
+      <ol class="reveal">
+        <li>xend creates a CloudKit shared zone for that group (a <code>CKShare</code>).</li>
+        <li>You add a participant by selecting their phone or email; CloudKit asks Apple's directory whether an Apple ID exists for that address.</li>
+        <li>The participant accepts the share via a deep link or in-app invite. Their device joins the shared zone.</li>
+        <li>From that point, every change either of you makes in the group syncs to the shared zone and out to everyone in it.</li>
+      </ol>
+      <p class="reveal">
+        Outside that one shared zone, nothing is shared — your other groups, your personal expenses, and your private profile remain in your own private database.
+      </p>
+
+      <h2 class="reveal">Phone-number visibility (privacy gate)</h2>
+      <p class="reveal">
+        Adding someone to a group does NOT automatically show their phone number to the rest of the group. xend gates phone-number visibility per these rules:
+      </p>
+      <ul class="reveal">
+        <li>You can always see your own phone.</li>
+        <li>The group <strong>creator</strong> can see every member's phone.</li>
+        <li>Every other member (admin or not) can see another member's phone only if (a) that person is in their iOS Contacts, or (b) they've co-touched at least one expense or settlement with that person in the group.</li>
+      </ul>
+      <p class="reveal">
+        Storage is unaffected — CloudKit still needs the phone to deterministically claim the right member when an invite is accepted — but the rendered string in the UI is hidden until the gate opens. Once a member is co-touched in any expense, the gate opens permanently for that group.
+      </p>
+
+      <h2 class="reveal">Receipt scanning (Apple Intelligence)</h2>
+      <p class="reveal">
+        Receipt parsing runs entirely on your device. The pipeline:
+      </p>
+      <ol class="reveal">
+        <li>Apple's <code>VNDocumentCameraViewController</code> auto-crops and rectifies your photo.</li>
+        <li>Apple Vision's <code>RecognizeTextRequest</code> reads each text line.</li>
+        <li>The text is passed to Apple's on-device Foundation Model with a <code>@Generable</code> schema asking for items, tax rows, tip, and total.</li>
+        <li>If Apple Intelligence is unavailable on your device, a regex fallback handles the textbook cases.</li>
+      </ol>
+      <p class="reveal">
+        At no point does the image, the OCR text, or the structured result leave your device for receipt parsing.
+      </p>
+
+      <h2 class="reveal">Notifications</h2>
+      <p class="reveal">
+        All notifications are local. The CloudKit silent-push that wakes the app for sync carries no user-visible payload; the app generates a local notification only after deciding the change is something you'd want to know about.
+      </p>
+
+      <h2 class="reveal">Permissions reference</h2>
+      <ul class="reveal">
+        <li><code>NSContactsUsageDescription</code> — read on-demand to autofill names and verify "in your contacts" for the privacy gate.</li>
+        <li><code>NSCameraUsageDescription</code> — receipt scanner.</li>
+        <li><code>NSPhotoLibraryUsageDescription</code> — upload an existing receipt image.</li>
+        <li><code>NSFaceIDUsageDescription</code> — optional app lock.</li>
+        <li><code>com.apple.developer.icloud-services</code> — CloudKit sync.</li>
+        <li><code>aps-environment</code> — silent CloudKit push notifications (no user-visible payloads from Apple servers).</li>
+        <li><code>com.apple.developer.associated-domains</code> — universal-link landing on this site.</li>
+      </ul>
+
+      <h2 class="reveal">Deleting your data</h2>
+      <p class="reveal">Three ways:</p>
+      <ol class="reveal">
+        <li><strong>Settings → Reset all data.</strong> Wipes every group, member, expense, and settlement on this device. Also asks CloudKit to delete the synced copy across your other devices.</li>
+        <li><strong>Sign out of iCloud or disable iCloud for xend.</strong> The local store remains on this device; the synced copy stops mirroring.</li>
+        <li><strong>Uninstall xend.</strong> Local store goes with the app. CloudKit copy remains until you delete the iCloud container from iOS Settings → Apple ID → iCloud → Manage Account Storage → xend → Delete Data.</li>
+      </ol>
+
+      <h2 class="reveal">Third parties</h2>
+      <p class="reveal">None. There are no third-party SDKs in xend. Every dependency is a first-party Apple framework. The only network destinations from the app are <code>icloud.com</code> services (CloudKit) and the App Store (when you tap a payment-app deep link, that opens the third-party app's own URL handler — xend doesn't see what happens after).</p>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 xend. Made with Apple's frameworks.</span>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="features.html">Features</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

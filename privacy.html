@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — xend</title>
+  <meta name="description" content="xend's privacy policy: what we collect, why, where it lives, and your rights." />
+  <link rel="icon" href="assets/icon-light.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/icon-light.png" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="./">
+        <picture>
+          <source srcset="assets/icon-dark.png" media="(prefers-color-scheme: dark)" />
+          <img src="assets/icon-light.png" alt="xend icon" />
+        </picture>
+        <span>xend</span>
+      </a>
+      <div class="nav-links">
+        <a href="./">Home</a>
+        <a href="features.html">Features</a>
+        <a href="privacy.html" class="active">Privacy</a>
+        <a href="data.html">Data</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" style="padding-top: 80px; padding-bottom: 48px;">
+    <div class="container">
+      <h1 class="display reveal">Privacy Policy</h1>
+      <p class="lead reveal">The short version: we don't collect your data. The long version is below.</p>
+    </div>
+  </header>
+
+  <section class="section-narrow">
+    <div class="prose">
+      <p class="meta reveal">Last updated: April 30, 2026</p>
+
+      <div class="callout reveal">
+        <strong>Summary in plain English.</strong> xend has no servers and no account system. Every expense, member, receipt image, balance, and settlement you create is stored on your iPhone via Apple's SwiftData framework. If you turn on iCloud sync, your data mirrors through your own private CloudKit container — Apple's infrastructure that you already use for Photos, Notes, and Reminders. The xend developer cannot see your data.
+      </div>
+
+      <h2 class="reveal">1. Who we are</h2>
+      <p class="reveal">
+        xend ("the app", "we", "our") is published by an individual developer, Vishwanath Ayyappan. There is no company, no marketing team, no data-science department. Contact: see the <a href="support.html">Support page</a>.
+      </p>
+
+      <h2 class="reveal">2. What data the app handles</h2>
+      <p class="reveal">The app stores the following on your device, in a private SwiftData store sandboxed by iOS:</p>
+      <ul class="reveal">
+        <li><strong>Profile.</strong> Your display name, phone number (in E.164 format), country code, default currency, and a few app preferences (notifications on/off, Face ID lock on/off, default split mode).</li>
+        <li><strong>Groups, members, and people.</strong> Group names, emojis, optional cover image, member names and the phone numbers / emails / contact identifiers you typed or imported from your Contacts app.</li>
+        <li><strong>Expenses, settlements, comments, flags.</strong> Amounts, currencies, categories, dates, splits, attachments (receipt images), and any free-text notes or comments you write.</li>
+        <li><strong>Sync metadata.</strong> CloudKit record etags, change tokens, and a one-way SHA-256 hash of your phone or email used to deterministically claim shared invitations.</li>
+      </ul>
+
+      <h2 class="reveal">3. Where the data lives</h2>
+      <h3 class="reveal">3.1 On your device</h3>
+      <p class="reveal">
+        Primary storage. SwiftData encrypts at rest using iOS Data Protection (the same protection iOS gives Mail and Messages). Nothing leaves your device unless you opt into iCloud sync.
+      </p>
+
+      <h3 class="reveal">3.2 Your iCloud private container</h3>
+      <p class="reveal">
+        When iCloud sync is on (default), xend mirrors your data through a CloudKit container <code>iCloud.com.vishwanath.xend</code> on your own iCloud account. This is the same place Photos, Notes, and Reminders sync. Apple's privacy posture applies: data is encrypted in transit (TLS) and at rest, with end-to-end encryption available when Advanced Data Protection is enabled on your account.
+      </p>
+      <p class="reveal">
+        <strong>The xend developer cannot see, access, or enumerate this data.</strong> Only you can read it from your devices signed into the same Apple ID.
+      </p>
+
+      <h3 class="reveal">3.3 Shared groups (optional)</h3>
+      <p class="reveal">
+        When you share a group, CloudKit creates a shared CKZone visible to people you explicitly invite. Other participants can read and write within that shared zone using Apple's CKShare mechanism. Outside that zone, nothing is shared.
+      </p>
+
+      <h2 class="reveal">4. What the app does NOT do</h2>
+      <ul class="reveal">
+        <li>No xend-operated servers. There is no backend.</li>
+        <li>No account system. No usernames, no passwords, no email signup.</li>
+        <li>No analytics or telemetry libraries (no Firebase, no Amplitude, no Mixpanel, no Sentry, no Crashlytics).</li>
+        <li>No third-party advertising SDKs. No IDFA collection. No ad networks.</li>
+        <li>No tracking pixels. No fingerprinting.</li>
+        <li>No third-party crash reporting. Crash reports go through Apple's TestFlight / App Store Connect channel only, when you opt in via iOS Settings → Privacy → Analytics.</li>
+        <li>No data sale. Nothing to sell.</li>
+      </ul>
+
+      <h2 class="reveal">5. Permissions the app may ask for</h2>
+      <ul class="reveal">
+        <li><strong>Contacts.</strong> Optional. Used only to populate your name and phone in onboarding, to import a contact when adding a group member, and to verify a phone in your address book is the same person before showing a member's phone number to you. Contacts are read on-demand; xend does not upload your address book or hash and transmit it.</li>
+        <li><strong>Camera.</strong> Optional. Used by Apple's <code>VNDocumentCameraViewController</code> to scan a receipt. The image is processed on-device by Apple Vision; it never leaves your phone.</li>
+        <li><strong>Photo Library.</strong> Optional. Used when you upload an existing receipt image from Photos.</li>
+        <li><strong>Notifications.</strong> Optional. Local notifications for expense activity in your groups.</li>
+        <li><strong>Face ID / Touch ID.</strong> Optional. Used to lock the app behind biometric authentication.</li>
+        <li><strong>Apple Intelligence (iOS 18+).</strong> Used for receipt parsing. Runs entirely on-device via Apple's Foundation Models framework. No prompt or response leaves your phone.</li>
+      </ul>
+
+      <h2 class="reveal">6. Your rights</h2>
+      <p class="reveal">
+        Because xend has no servers, there is no account to delete or export from a server-side perspective. Your rights are exercised directly on the device:
+      </p>
+      <ul class="reveal">
+        <li><strong>Delete everything.</strong> Settings → Reset all data wipes the local store and asks CloudKit to delete the synced copy.</li>
+        <li><strong>Disable sync.</strong> Settings → iCloud Sync → Off keeps your data on this device only.</li>
+        <li><strong>Uninstall.</strong> Removing xend from your device deletes the local store. The CloudKit copy remains in your iCloud account until you sign out of iCloud, delete the iCloud container from Settings → Apple ID → iCloud → Manage Account Storage, or run Reset all data first.</li>
+      </ul>
+
+      <h2 class="reveal">7. Children</h2>
+      <p class="reveal">
+        xend is not directed at children under 13 (or under 16 in the EEA / UK). The app does not knowingly collect data from children.
+      </p>
+
+      <h2 class="reveal">8. Changes to this policy</h2>
+      <p class="reveal">
+        Material changes will be reflected in an updated "Last updated" date above and, where significant, surfaced in-app on the next launch.
+      </p>
+
+      <h2 class="reveal">9. Contact</h2>
+      <p class="reveal">
+        Reach out via the <a href="support.html">Support page</a>.
+      </p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 xend. Made with Apple's frameworks.</span>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="features.html">Features</a>
+        <a href="data.html">Data Handling</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

@@ -2,17 +2,17 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["3DW7MJ25KZ.com.vishwanath.ShareSplit"],
+        "appIDs": ["3DW7MJ25KZ.com.vishwanath.xend"],
         "components": [
           {
             "/": "/g/*",
-            "comment": "Group-invite universal link. On iOS devices with the app installed, this opens the invite-accept sheet. Without the app, Safari renders /g/index.html which shows the Smart App Banner + App Store CTA."
+            "comment": "Group-invite universal link. With xend installed, this opens the invite-accept sheet in-app. Without the app, Safari renders /g/index.html which shows the Smart App Banner + App Store CTA."
           }
         ]
       }
     ]
   },
   "webcredentials": {
-    "apps": ["3DW7MJ25KZ.com.vishwanath.ShareSplit"]
+    "apps": ["3DW7MJ25KZ.com.vishwanath.xend"]
   }
 }

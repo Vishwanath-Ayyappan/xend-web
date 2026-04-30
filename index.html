@@ -4,34 +4,123 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-itunes-app" content="app-id=6763117284" />
-  <title>Xend</title>
-  <style>
-    :root { color-scheme: light dark; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro", system-ui, sans-serif;
-      display: grid; place-items: center; min-height: 100vh;
-      background: linear-gradient(180deg, #eaf2ff 0%, #fafafa 100%);
-    }
-    @media (prefers-color-scheme: dark) {
-      body { background: linear-gradient(180deg, #101624 0%, #050608 100%); color: #f5f5f7; }
-    }
-    .card { max-width: 420px; padding: 40px 24px; text-align: center; }
-    h1 { margin: 0 0 12px; font-size: 28px; }
-    p { opacity: .72; line-height: 1.45; }
-    a.cta {
-      display: inline-block; margin-top: 20px; padding: 14px 22px;
-      background: #000; color: #fff; border-radius: 14px; font-weight: 600;
-      text-decoration: none;
-    }
-    @media (prefers-color-scheme: dark) { a.cta { background: #fff; color: #000; } }
-  </style>
+  <title>xend — Split expenses, privately</title>
+  <meta name="description" content="A privacy-first iOS expense splitter. Receipt scanning, smart settle-up, and full iCloud sync — your data never leaves Apple's servers." />
+  <link rel="icon" href="assets/icon-light.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/icon-light.png" />
+  <link rel="stylesheet" href="assets/site.css" />
 </head>
 <body>
-  <div class="card">
-    <h1>Xend</h1>
-    <p>Split expenses with friends, privately. Your data stays on your iCloud account — no servers, no accounts.</p>
-    <a class="cta" href="https://apps.apple.com/app/id6763117284">Get on the App Store</a>
-  </div>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="./">
+        <picture>
+          <source srcset="assets/icon-dark.png" media="(prefers-color-scheme: dark)" />
+          <img src="assets/icon-light.png" alt="xend icon" />
+        </picture>
+        <span>xend</span>
+      </a>
+      <div class="nav-links">
+        <a href="./" class="active">Home</a>
+        <a href="features.html">Features</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="data.html">Data</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-icon reveal">
+        <picture>
+          <source srcset="assets/icon-dark.png" media="(prefers-color-scheme: dark)" />
+          <img src="assets/icon-light.png" alt="xend app icon" />
+        </picture>
+      </div>
+      <h1 class="display reveal">Split expenses,<br/>privately.</h1>
+      <p class="lead reveal">
+        Track who paid what with friends, roommates, and trip groups. Scan receipts in seconds. Settle up with the payment app you already use. Your data stays on your iPhone — and your own iCloud account.
+      </p>
+      <div class="cta-row reveal">
+        <a class="cta cta-primary" href="https://apps.apple.com/app/id6763117284">Get on the App Store</a>
+        <a class="cta cta-secondary" href="features.html">See features</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="headline reveal">Built around your privacy.</h2>
+      <p class="lead reveal" style="max-width: 720px;">
+        No accounts, no analytics, no third-party servers. xend stores everything on your device and mirrors only through your own iCloud — encrypted end-to-end by Apple Data Protection.
+      </p>
+      <div class="feature-grid">
+        <div class="feature reveal">
+          <div class="feature-icon">􀉪</div>
+          <h4>On-device first</h4>
+          <p class="body">Every expense, receipt image, and balance is stored locally via SwiftData. iCloud sync is optional and uses your private container.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-icon">􀋙</div>
+          <h4>No account required</h4>
+          <p class="body">Skip the signup. xend uses your iCloud identity for sync — there's no xend username, no password, and no email collected.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-icon">􀎠</div>
+          <h4>No analytics SDKs</h4>
+          <p class="body">No tracking libraries, no ad identifiers, no third-party crash reporting. The only network traffic is to your own iCloud.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--bg-elevated);">
+    <div class="container">
+      <span class="eyebrow reveal">Receipt scanning</span>
+      <h2 class="headline reveal">Snap a receipt. Done.</h2>
+      <p class="lead reveal" style="max-width: 720px;">
+        Apple Vision reads every line, Apple Intelligence parses it into structured items, tax, tip, and total. Assign each item to who had it, then split — all on-device, no cloud round-trip.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow reveal">Apple-native</span>
+      <h2 class="headline reveal">Built with the latest from Apple.</h2>
+      <p class="lead reveal" style="max-width: 720px;">
+        SwiftUI with Liquid Glass, SwiftData, CloudKit, Apple Intelligence, App Intents for Siri, Swift Charts, Face ID. No third-party SDKs anywhere.
+      </p>
+      <div class="feature-grid">
+        <div class="feature reveal">
+          <h4>Siri shortcuts</h4>
+          <p class="body">"Hey Siri, log 42 dollars dinner with Alex." Every action is a Shortcut for automation and Home Screen widgets.</p>
+        </div>
+        <div class="feature reveal">
+          <h4>Cross-group netting</h4>
+          <p class="body">Owe Alice in two trips? xend nets it down to one balance and finds the minimum number of payments to settle.</p>
+        </div>
+        <div class="feature reveal">
+          <h4>Face ID lock</h4>
+          <p class="body">Optional Face ID gate so a borrowed phone can't open your expense history.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 xend. Made with Apple's frameworks.</span>
+      <div class="footer-links">
+        <a href="features.html">Features</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="data.html">Data Handling</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
 </body>
 </html>
