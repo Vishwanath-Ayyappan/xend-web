@@ -2,7 +2,7 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["3DW7MJ25KZ.com.vishwanath.xend"],
+        "appIDs": ["3DW7MJ25KZ.com.vishwanath.xend.ios"],
         "components": [
           {
             "/": "/g/*",
@@ -13,6 +13,6 @@
     ]
   },
   "webcredentials": {
-    "apps": ["3DW7MJ25KZ.com.vishwanath.xend"]
+    "apps": ["3DW7MJ25KZ.com.vishwanath.xend.ios"]
   }
 }
